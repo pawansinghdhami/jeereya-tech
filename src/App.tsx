@@ -1,0 +1,511 @@
+import { useState, type SyntheticEvent } from "react";
+import emailjs from "@emailjs/browser";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CloudCog,
+  Database,
+  Mail,
+  Menu,
+  Monitor,
+  Smartphone,
+  ServerCog,
+  X,
+  Workflow,
+} from "lucide-react";
+import "./App.css";
+
+const services = [
+  {
+    icon: <Monitor size={24} />,
+    title: "Web Application Development",
+    text: "Responsive, accessible web applications built with React, Angular and TypeScript.",
+  },
+  {
+    icon: <Smartphone size={24} />,
+    title: "Mobile App Development",
+    text: "Cross-platform mobile experiences with React Native or Ionic and Angular.",
+  },
+  {
+    icon: <ServerCog size={24} />,
+    title: "Backend & API Engineering",
+    text: "Java, Spring Boot and Python APIs, microservices, and integrations with external systems.",
+  },
+  {
+    icon: <Workflow size={24} />,
+    title: "Event-Driven Systems",
+    text: "Reliable asynchronous workflows and event-driven applications using AWS SQS and SNS.",
+  },
+  {
+    icon: <CloudCog size={24} />,
+    title: "Cloud & DevOps",
+    text: "AWS deployments, Docker, Kubernetes and CI/CD workflows for dependable delivery.",
+  },
+  {
+    icon: <Database size={24} />,
+    title: "Data & Caching",
+    text: "Structured data and fast application experiences with PostgreSQL, MySQL and Redis.",
+  },
+];
+
+const technologyGroups = [
+  {
+    title: "Frontend & Web",
+    technologies: ["React", "Next.js", "Angular", "TypeScript"],
+  },
+  {
+    title: "Mobile",
+    technologies: ["React Native", "Ionic", "Capacitor"],
+  },
+  {
+    title: "Backend",
+    technologies: [
+      "Java",
+      "Spring Boot",
+      "Python",
+      "REST APIs",
+      "Microservices",
+    ],
+  },
+  {
+    title: "Cloud & DevOps",
+    technologies: ["AWS", "Docker", "Kubernetes", "CI/CD"],
+  },
+  {
+    title: "Messaging & Data",
+    technologies: ["SQS", "SNS", "PostgreSQL", "MySQL", "Redis"],
+  },
+];
+
+const projects = [
+  {
+    name: "FleetAtlas",
+    type: "Logistics Platform",
+    accent: "blue",
+  },
+  {
+    name: "Secure Check",
+    type: "Security Operations",
+    accent: "orange",
+  },
+  {
+    name: "Jeereya Fashion Studio",
+    type: "Project Management",
+    accent: "violet",
+  },
+];
+
+function App() {
+  const [isSending, setIsSending] = useState(false);
+  const [status, setStatus] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
+
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    setIsSending(true);
+    setStatus(null);
+
+    emailjs
+      .sendForm("service_81cpd7i", "template_61nad98", form, {
+        publicKey: "zfmcZ6FaEmdcm_yyR",
+      })
+      .then(() => {
+        form.reset();
+        setStatus({
+          type: "success",
+          message: "Thank you! Your project details have been sent.",
+        });
+      })
+      .catch(() => {
+        setStatus({
+          type: "error",
+          message: "Email could not be sent. Please try again.",
+        });
+      })
+      .finally(() => {
+        setIsSending(false);
+      });
+  };
+
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <div className="site-shell">
+      <header className="header">
+        <a
+          className="brand"
+          href="#home"
+          aria-label="Jeereya home"
+          onClick={closeMenu}
+        >
+          <span className="brand-mark">J</span>
+          <span>jeereya</span>
+        </a>
+
+        <button
+          className="menu-button"
+          type="button"
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+
+        <nav
+          className={menuOpen ? "nav nav-open" : "nav"}
+          aria-label="Main navigation"
+        >
+          <a href="#home" onClick={closeMenu}>
+            Home
+          </a>
+          <a href="#services" onClick={closeMenu}>
+            Services
+          </a>
+          <a href="#work" onClick={closeMenu}>
+            Our Work
+          </a>
+          <a href="#about" onClick={closeMenu}>
+            About
+          </a>
+          <a href="#contact" className="nav-cta" onClick={closeMenu}>
+            Let&apos;s Talk <ArrowUpRight size={15} />
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <section className="hero" id="home">
+          <div className="hero-grid" aria-hidden="true" />
+          <div className="hero-orb orb-one" aria-hidden="true" />
+          <div className="hero-orb orb-two" aria-hidden="true" />
+
+          <div className="hero-content">
+            <p className="eyebrow">Frontend Full-Stack Engineering Studio</p>
+            <h1>
+              Web &amp; Mobile
+              <br />
+              <span>Built to Scale.</span>
+            </h1>
+            <p className="hero-copy">
+              We build modern web and mobile applications, backed by dependable
+              APIs, event-driven systems and cloud infrastructure.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#contact">
+                Discuss a Project <ArrowRight size={17} />
+              </a>
+              <a className="button button-secondary" href="#work">
+                Explore Work
+              </a>
+            </div>
+            <div className="hero-tags" aria-label="Technology expertise">
+              <span>React &amp; Angular</span>
+              <span>React Native</span>
+              <span>Java &amp; Python</span>
+              <span>AWS SQS &amp; SNS</span>
+            </div>
+          </div>
+
+          <div
+            className="hero-visual"
+            aria-label="Technology architecture illustration"
+          >
+            <div className="code-window">
+              <div className="window-bar">
+                <span />
+                <span />
+                <span />
+                <b>architecture.ts</b>
+              </div>
+              <div className="architecture">
+                <div className="architecture-row">
+                  <div className="node node-client">Client</div>
+                  <div className="connector">
+                    <i />
+                  </div>
+                  <div className="node node-api">API</div>
+                  <div className="connector">
+                    <i />
+                  </div>
+                  <div className="node node-cloud">Cloud</div>
+                </div>
+                <div className="architecture-services">
+                  <div>
+                    <span>01</span> Services
+                  </div>
+                  <div>
+                    <span>02</span> Data
+                  </div>
+                  <div>
+                    <span>03</span> Security
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section services" id="services">
+          <div className="section-heading">
+            <div>
+              <p className="section-kicker">01 / Services</p>
+              <h2>From interface to infrastructure</h2>
+            </div>
+            <p>
+              Frontend product development, with the backend and cloud
+              engineering to support it.
+            </p>
+          </div>
+          <div className="service-grid">
+            {services.map((service) => (
+              <article className="service-card" key={service.title}>
+                <div className="service-icon">{service.icon}</div>
+                <h3>{service.title}</h3>
+                <p>{service.text}</p>
+                <a href="#contact" aria-label={`Learn about ${service.title}`}>
+                  Learn more <ArrowUpRight size={16} />
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="section technology" id="technology">
+          <div className="section-heading">
+            <div>
+              <p className="section-kicker">02 / Technology</p>
+              <h2>Tools for the whole stack</h2>
+            </div>
+            <p>
+              A practical toolkit for delivering connected web, mobile and
+              cloud-ready products.
+            </p>
+          </div>
+          <div className="technology-grid">
+            {technologyGroups.map((group) => (
+              <article className="technology-card" key={group.title}>
+                <h3>{group.title}</h3>
+                <div className="technology-tags">
+                  {group.technologies.map((technology) => (
+                    <span key={technology}>{technology}</span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="section work" id="work">
+          <div className="section-heading">
+            <div>
+              <p className="section-kicker">03 / Selected work</p>
+              <h2>Featured projects</h2>
+            </div>
+            <a className="text-link" href="#contact">
+              View all projects <ArrowRight size={16} />
+            </a>
+          </div>
+
+          <div className="project-grid">
+            {projects.map((project) => (
+              <article className="project-card" key={project.name}>
+                <div className={`project-preview ${project.accent}`}>
+                  <div className="mock-browser">
+                    <div className="mock-bar">
+                      <i />
+                      <i />
+                      <i />
+                    </div>
+                    <div className="mock-sidebar">
+                      <span />
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                    <div className="mock-content">
+                      <div className="mock-head" />
+                      <div className="mock-stats">
+                        <i />
+                        <i />
+                        <i />
+                      </div>
+                      <div className="mock-chart">
+                        <b />
+                        <b />
+                        <b />
+                        <b />
+                        <b />
+                        <b />
+                        <b />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="project-meta">
+                  <div>
+                    <h3>{project.name}</h3>
+                    <p>{project.type}</p>
+                  </div>
+                  <a
+                    href="#contact"
+                    aria-label={`View ${project.name} project`}
+                  >
+                    <ArrowUpRight size={20} />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="section about" id="about">
+          <div className="about-copy">
+            <p className="section-kicker">04 / About</p>
+            <h2>
+              Founder-led engineering.
+              <br />
+              Direct communication.
+              <br />
+              <span>Accountable delivery.</span>
+            </h2>
+          </div>
+          <div className="about-details">
+            <p>
+              Jeereya is a founder-led software engineering studio with a
+              frontend-first approach. We build web and mobile applications,
+              supported by reliable backend systems, Java applications and cloud
+              infrastructure. We combine technical depth with clear
+              communication and long-term ownership.
+            </p>
+            <div className="experience">
+              <strong>10+</strong>
+              <span>Years of engineering experience</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="section process" id="process">
+          <div className="section-heading">
+            <div>
+              <p className="section-kicker">05 / How we work</p>
+              <h2>Simple, focused process</h2>
+            </div>
+          </div>
+          <div className="process-grid">
+            <article>
+              <span>01</span>
+              <h3>Discovery</h3>
+              <p>
+                Understand the product, users, technical constraints and
+                business goals.
+              </p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>Delivery</h3>
+              <p>
+                Build in focused iterations with transparent progress and
+                regular demos.
+              </p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>Ongoing Support</h3>
+              <p>
+                Maintain, improve and scale the solution under a clear ongoing
+                agreement.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section className="contact" id="contact">
+          <div>
+            <p className="section-kicker">06 / Contact</p>
+            <h2>
+              Have a project?
+              <br />
+              <span>Let&apos;s build it right.</span>
+            </h2>
+          </div>
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <label>
+              <span>Name</span>
+              <input type="text" name="name" placeholder="Your name" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input
+                type="email"
+                name="email"
+                placeholder="you@company.com"
+                required
+              />
+            </label>
+            <label className="full-field">
+              <span>Tell us about your project</span>
+              <textarea
+                name="message"
+                rows={4}
+                placeholder="A short project overview"
+                required
+              />
+            </label>
+            <button
+              className="button button-primary"
+              type="submit"
+              disabled={isSending}
+            >
+              {isSending ? "Sending..." : "Send Project Details"}
+              {!isSending && <ArrowRight size={17} />}
+            </button>
+
+            {status && (
+              <p className={`form-status ${status.type}`} role="alert">
+                {status.message}
+              </p>
+            )}
+          </form>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <a className="brand" href="#home">
+          <span className="brand-mark">J</span>
+          <span>jeereya</span>
+        </a>
+        <p>Web &amp; mobile apps · APIs · Cloud delivery</p>
+        <div className="social-links">
+          <a href="mailto:dhami.info@gmail.com" aria-label="Email">
+            <Mail size={17} />
+          </a>
+          <a
+            href="https://linkedin.com/in/pawan-singh-dhami-63b366125"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
+            in
+          </a>
+          <a
+            href="https://github.com/pawansinghdhami"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
+            GH
+          </a>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;
