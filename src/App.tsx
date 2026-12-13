@@ -301,9 +301,9 @@ function App() {
               </a>
             </div>
             <div className="hero-tags" aria-label="Technology expertise">
-              <span>React &amp; Angular</span>
+              <span>React, Next.js &amp; Angular</span>
               <span>React Native</span>
-              <span>Java &amp; Python</span>
+              <span>Java, Python &amp; Node.js</span>
               <span>AWS SQS &amp; SNS</span>
             </div>
           </div>
