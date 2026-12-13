@@ -572,7 +572,7 @@ function App() {
               <span className="contact-detail-icon"><Mail size={20} /></span>
               <div>
                 <h3>Email</h3>
-                <a href="mailto:dhami.info@gmail.com">dhami.info@gmail.com</a>
+                <a href="mailto:jeereya.info@gmail.com">jeereya.info@gmail.com</a>
               </div>
             </article>
             <article className="contact-detail-card">
@@ -660,7 +660,7 @@ function App() {
         </a>
         <p>Web &amp; mobile apps · APIs · Cloud delivery</p>
         <div className="social-links">
-          <a href="mailto:dhami.info@gmail.com" aria-label="Email">
+          <a href="mailto:jeereya.info@gmail.com" aria-label="Email">
             <Mail size={17} />
           </a>
           <a
