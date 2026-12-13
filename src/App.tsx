@@ -1,4 +1,4 @@
-import { useState, type SyntheticEvent } from "react";
+import { useEffect, useState, type SyntheticEvent } from "react";
 import emailjs from "@emailjs/browser";
 import {
   ArrowRight,
@@ -79,19 +79,18 @@ const technologyGroups = [
 
 const projects = [
   {
-    name: "FleetAtlas",
-    type: "Logistics Platform",
-    accent: "blue",
-  },
-  {
-    name: "Secure Check",
-    type: "Security Operations",
+    name: "Secure Check (Vigilez)",
+    type: "Cyber Security Platform",
     accent: "orange",
+    image: "/images/SecureCheck.png",
+    video: "/videos/SecureCheck.mp4",
   },
   {
     name: "Jeereya Fashion Studio",
-    type: "Project Management",
+    type: "Fashion E-commerce Website",
     accent: "violet",
+    image: "/images/jeereya%20fashion%20studio.png",
+    video: "/videos/jeereya%20fashion%20studio.mp4",
   },
 ];
 
@@ -132,8 +131,33 @@ function App() {
   };
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeVideo, setActiveVideo] = useState<{
+    title: string;
+    src: string;
+  } | null>(null);
 
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    if (!activeVideo) {
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setActiveVideo(null);
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", closeOnEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [activeVideo]);
 
   return (
     <div className="site-shell">
@@ -144,8 +168,8 @@ function App() {
           aria-label="Jeereya home"
           onClick={closeMenu}
         >
-          <span className="brand-mark">J</span>
-          <span>jeereya</span>
+          <img className="brand-mark" src="/jeereya-mark.svg" alt="" />
+          <span>Jeereya</span>
         </a>
 
         <button
@@ -314,54 +338,83 @@ function App() {
           </div>
 
           <div className="project-grid">
-            {projects.map((project) => (
-              <article className="project-card" key={project.name}>
-                <div className={`project-preview ${project.accent}`}>
-                  <div className="mock-browser">
-                    <div className="mock-bar">
-                      <i />
-                      <i />
-                      <i />
-                    </div>
-                    <div className="mock-sidebar">
-                      <span />
-                      <span />
-                      <span />
-                      <span />
-                    </div>
-                    <div className="mock-content">
-                      <div className="mock-head" />
-                      <div className="mock-stats">
-                        <i />
-                        <i />
-                        <i />
-                      </div>
-                      <div className="mock-chart">
-                        <b />
-                        <b />
-                        <b />
-                        <b />
-                        <b />
-                        <b />
-                        <b />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="project-meta">
-                  <div>
-                    <h3>{project.name}</h3>
-                    <p>{project.type}</p>
-                  </div>
-                  <a
-                    href="#contact"
-                    aria-label={`View ${project.name} project`}
+            {projects.map((project) => {
+              const video = project.video;
+
+              return (
+                <article className="project-card" key={project.name}>
+                  <div
+                    className={`project-preview ${project.accent}${project.image ? " project-preview-image" : ""}`}
                   >
-                    <ArrowUpRight size={20} />
-                  </a>
-                </div>
-              </article>
-            ))}
+                    {project.image ? (
+                      <img
+                        src={project.image}
+                        alt={`${project.name} preview`}
+                      />
+                    ) : (
+                      <div className="mock-browser">
+                        <div className="mock-bar">
+                          <i />
+                          <i />
+                          <i />
+                        </div>
+                        <div className="mock-sidebar">
+                          <span />
+                          <span />
+                          <span />
+                          <span />
+                        </div>
+                        <div className="mock-content">
+                          <div className="mock-head" />
+                          <div className="mock-stats">
+                            <i />
+                            <i />
+                            <i />
+                          </div>
+                          <div className="mock-chart">
+                            <b />
+                            <b />
+                            <b />
+                            <b />
+                            <b />
+                            <b />
+                            <b />
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                  <div className="project-meta">
+                    <div>
+                      <h3>{project.name}</h3>
+                      <p>{project.type}</p>
+                    </div>
+                    {video ? (
+                      <button
+                        className="project-action"
+                        type="button"
+                        aria-label={`Play ${project.name} walkthrough`}
+                        onClick={() =>
+                          setActiveVideo({
+                            title: project.name,
+                            src: video,
+                          })
+                        }
+                      >
+                        <ArrowUpRight size={20} />
+                      </button>
+                    ) : (
+                      <a
+                        href="#contact"
+                        aria-label={`View ${project.name} project`}
+                      >
+                        <ArrowUpRight size={20} />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
 
@@ -476,10 +529,46 @@ function App() {
         </section>
       </main>
 
+      {activeVideo && (
+        <div
+          className="video-modal-backdrop"
+          onClick={() => setActiveVideo(null)}
+        >
+          <section
+            className="video-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="video-modal-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="video-modal-header">
+              <h2 id="video-modal-title">{activeVideo.title} walkthrough</h2>
+              <button
+                className="video-modal-close"
+                type="button"
+                aria-label="Close video"
+                onClick={() => setActiveVideo(null)}
+              >
+                <X size={20} />
+              </button>
+            </div>
+            <video
+              src={activeVideo.src}
+              controls
+              autoPlay
+              playsInline
+              aria-label={`${activeVideo.title} one-minute walkthrough`}
+            >
+              Your browser does not support video playback.
+            </video>
+          </section>
+        </div>
+      )}
+
       <footer className="footer">
         <a className="brand" href="#home">
-          <span className="brand-mark">J</span>
-          <span>jeereya</span>
+          <img className="brand-mark" src="/jeereya-mark.svg" alt="" />
+          <span>Jeereya</span>
         </a>
         <p>Web &amp; mobile apps · APIs · Cloud delivery</p>
         <div className="social-links">
