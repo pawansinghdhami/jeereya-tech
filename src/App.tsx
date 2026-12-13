@@ -66,7 +66,7 @@ const technologyGroups = [
       "Java",
       "Spring Boot",
       "Python",
-      "Node.js"
+      "Node.js",
       "REST APIs",
       "Microservices",
     ],
