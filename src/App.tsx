@@ -5,9 +5,12 @@ import {
   ArrowUpRight,
   CloudCog,
   Database,
+  MapPin,
   Mail,
+  MessageCircle,
   Menu,
   Monitor,
+  Phone,
   Smartphone,
   ServerCog,
   X,
@@ -428,15 +431,46 @@ function App() {
               <br />
               <span>Accountable delivery.</span>
             </h2>
+            <p className="founder-byline">
+              Founded and led by <strong>Pawan Singh Dhami</strong>
+            </p>
+            <div className="about-intro">
+              <p>
+                Jeereya is a founder-led engineering studio for businesses that
+                need thoughtful digital products and dependable engineering. We
+                put the user-facing experience first, creating responsive web and
+                mobile applications with React, Next.js, Angular and React Native.
+              </p>
+              <p>
+                Great products need more than a polished interface. We also
+                build the APIs, Java and Python services, event-driven
+                integrations, and AWS infrastructure behind it—bringing the
+                pieces together into a solution designed to be maintainable as
+                it grows.
+              </p>
+            </div>
           </div>
           <div className="about-details">
-            <p>
-              Jeereya is a founder-led software engineering studio with a
-              frontend-first approach. We build web and mobile applications,
-              supported by reliable backend systems, Java applications and cloud
-              infrastructure. We combine technical depth with clear
-              communication and long-term ownership.
-            </p>
+            <h3 className="about-promise-title">
+              What working together looks like
+            </h3>
+            <ul className="about-promises">
+              <li>
+                <strong>Direct collaboration</strong>
+                <span>Work directly with the engineer building your product.</span>
+              </li>
+              <li>
+                <strong>Clear, iterative delivery</strong>
+                <span>Agree on priorities, review progress, and refine as we go.</span>
+              </li>
+              <li>
+                <strong>End-to-end thinking</strong>
+                <span>
+                  Consider the interface, APIs, integrations, and deployment
+                  together.
+                </span>
+              </li>
+            </ul>
             <div className="experience">
               <strong>10+</strong>
               <span>Years of engineering experience</span>
@@ -526,6 +560,60 @@ function App() {
               </p>
             )}
           </form>
+        </section>
+
+        <section className="contact-details-section" aria-labelledby="contact-details-title">
+          <div className="contact-details-heading">
+            <p className="section-kicker">Get in touch</p>
+            <h2 id="contact-details-title">Contact information</h2>
+          </div>
+          <div className="contact-details-grid">
+            <article className="contact-detail-card">
+              <span className="contact-detail-icon"><Mail size={20} /></span>
+              <div>
+                <h3>Email</h3>
+                <a href="mailto:dhami.info@gmail.com">dhami.info@gmail.com</a>
+              </div>
+            </article>
+            <article className="contact-detail-card">
+              <span className="contact-detail-icon"><Phone size={20} /></span>
+              <div>
+                <h3>Call</h3>
+                <a href="tel:+919305353864">+91 9119 66 3419</a>
+              </div>
+            </article>
+            <article className="contact-detail-card">
+              <span className="contact-detail-icon"><MessageCircle size={20} /></span>
+              <div>
+                <h3>WhatsApp</h3>
+                <a
+                  href="https://wa.me/919119663419"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Message us on WhatsApp
+                </a>
+              </div>
+            </article>
+            <article className="contact-detail-card contact-address-card">
+              <span className="contact-detail-icon"><MapPin size={20} /></span>
+              <div>
+                <h3>Address</h3>
+                <address>
+                  S-5/135 Ka 34, Saraswatipuram, Gomti Nagar Extension,
+                  Lucknow, Uttar Pradesh 226010, India
+                </address>
+                <a
+                  className="map-link"
+                  href="https://www.google.com/maps/search/?api=1&query=S-5%2F135%20Ka%2034%2C%20Saraswatipuram%2C%20Gomti%20Nagar%20Extension%2C%20Lucknow%2C%20Uttar%20Pradesh%20226010%2C%20India"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View on map <ArrowUpRight size={14} />
+                </a>
+              </div>
+            </article>
+          </div>
         </section>
       </main>
 
