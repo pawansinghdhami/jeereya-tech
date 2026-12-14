@@ -165,8 +165,21 @@ const projects = [
   },
 ];
 
+const enquiryServices = [
+  "Web Application Development",
+  "Mobile App Development",
+  "Backend & API Engineering",
+  "Cloud & DevOps",
+  "Event-Driven Systems",
+  "Other",
+];
+
 function App() {
   const [isSending, setIsSending] = useState(false);
+  const [selectedEnquiryServices, setSelectedEnquiryServices] = useState<
+    string[]
+  >([]);
+  const [country, setCountry] = useState("");
   const [status, setStatus] = useState<{
     type: "success" | "error";
     message: string;
@@ -174,6 +187,14 @@ function App() {
 
   const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if (selectedEnquiryServices.length === 0) {
+      setStatus({
+        type: "error",
+        message: "Please select at least one service.",
+      });
+      return;
+    }
 
     const form = event.currentTarget;
     setIsSending(true);
@@ -185,6 +206,8 @@ function App() {
       })
       .then(() => {
         form.reset();
+        setSelectedEnquiryServices([]);
+        setCountry("");
         setStatus({
           type: "success",
           message: "Thank you! Your project details have been sent.",
@@ -582,43 +605,162 @@ function App() {
         </section>
 
         <section className="contact" id="contact">
-          <div>
+          <div className="contact-copy">
             <p className="section-kicker">06 / Contact</p>
-            <h2>
-              Have a project?
-              <br />
-              <span>Let&apos;s build it right.</span>
-            </h2>
+            <h2>Send us a message</h2>
+            <p className="contact-intro">
+              Tell us a little about your project. We&apos;ll review your
+              enquiry and get back to you.
+            </p>
+            <div
+              className="contact-next-steps"
+              aria-labelledby="contact-next-steps-title"
+            >
+              <h3 id="contact-next-steps-title">What happens next?</h3>
+              <ol>
+                <li>
+                  <span aria-hidden="true">01</span>
+                  <div>
+                    <strong>We review your goals</strong>
+                    <p>We&apos;ll understand what you want to build and why.</p>
+                  </div>
+                </li>
+                <li>
+                  <span aria-hidden="true">02</span>
+                  <div>
+                    <strong>We clarify the scope</strong>
+                    <p>We&apos;ll follow up on key details and priorities.</p>
+                  </div>
+                </li>
+                <li>
+                  <span aria-hidden="true">03</span>
+                  <div>
+                    <strong>We discuss next steps</strong>
+                    <p>We&apos;ll outline a practical way to move forward.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
           </div>
           <form className="contact-form" onSubmit={handleSubmit}>
             <label>
-              <span>Name</span>
-              <input type="text" name="name" placeholder="Your name" required />
+              <span>Full Name <b>*</b></span>
+              <input
+                type="text"
+                name="name"
+                autoComplete="name"
+                placeholder="Enter your full name"
+                required
+              />
             </label>
             <label>
-              <span>Email</span>
+              <span>Country <b>*</b></span>
+              <select
+                name="country"
+                value={country}
+                onChange={(event) => setCountry(event.target.value)}
+                required
+              >
+                <option value="">Select your country</option>
+                <option>India</option>
+                <option>United States</option>
+                <option>United Kingdom</option>
+                <option>Canada</option>
+                <option>Australia</option>
+                <option>United Arab Emirates</option>
+                <option>Singapore</option>
+                <option>Germany</option>
+                <option>Other</option>
+              </select>
+            </label>
+            {country === "Other" && (
+              <label>
+                <span>Enter your country <b>*</b></span>
+                <input
+                  type="text"
+                  name="other_country"
+                  placeholder="Your country"
+                  required
+                />
+              </label>
+            )}
+            <label>
+              <span>Email Address <b>*</b></span>
               <input
                 type="email"
                 name="email"
-                placeholder="you@company.com"
+                autoComplete="email"
+                placeholder="Enter your email address"
                 required
               />
             </label>
+            <label>
+              <span>Phone or WhatsApp Number</span>
+              <input
+                type="tel"
+                name="phone"
+                autoComplete="tel"
+                placeholder="Enter your contact number"
+              />
+            </label>
             <label className="full-field">
-              <span>Tell us about your project</span>
+              <span>Project Description <b>*</b></span>
               <textarea
                 name="message"
-                rows={4}
-                placeholder="A short project overview"
+                rows={5}
+                placeholder="Tell us about your project, goals, and what you need help with"
                 required
               />
+            </label>
+            <fieldset className="service-select-field full-field">
+              <legend>What are you looking for? <b>*</b></legend>
+              <input
+                type="hidden"
+                name="services"
+                value={selectedEnquiryServices.join(", ")}
+              />
+              <div className="service-options">
+                {enquiryServices.map((service) => {
+                  const selected = selectedEnquiryServices.includes(service);
+
+                  return (
+                    <label
+                      className={selected ? "service-option selected" : "service-option"}
+                      key={service}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={selected}
+                        onChange={() =>
+                          setSelectedEnquiryServices((current) =>
+                            selected
+                              ? current.filter((item) => item !== service)
+                              : [...current, service],
+                          )
+                        }
+                      />
+                      <span>{service}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            </fieldset>
+            <label>
+              <span>When do you want to start? <b>*</b></span>
+              <select name="timeline" defaultValue="" required>
+                <option value="">Please select</option>
+                <option>As soon as possible</option>
+                <option>Within 1 month</option>
+                <option>In 1–3 months</option>
+                <option>Flexible</option>
+              </select>
             </label>
             <button
               className="button button-primary"
               type="submit"
               disabled={isSending}
             >
-              {isSending ? "Sending..." : "Send Project Details"}
+              {isSending ? "Sending..." : "Submit Project Enquiry"}
               {!isSending && <ArrowRight size={17} />}
             </button>
 
@@ -627,6 +769,9 @@ function App() {
                 {status.message}
               </p>
             )}
+            <p className="form-privacy full-field">
+              We&apos;ll only use your details to respond to this enquiry.
+            </p>
           </form>
         </section>
 
