@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="240" viewBox="0 0 720 240" fill="none">
+  <defs>
+    <linearGradient id="tile" x1="10" y1="8" x2="54" y2="57" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#20325B"/>
+      <stop offset="1" stop-color="#111A32"/>
+    </linearGradient>
+    <linearGradient id="stroke" x1="19" y1="19" x2="47" y2="47" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#54D5D0"/>
+      <stop offset=".52" stop-color="#6484FF"/>
+      <stop offset="1" stop-color="#A477F4"/>
+    </linearGradient>
+    <radialGradient id="node" cx="0" cy="0" r="1" gradientTransform="translate(43 19) rotate(90) scale(6)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2FFFC"/>
+      <stop offset=".38" stop-color="#54E0D3"/>
+      <stop offset="1" stop-color="#37B9C4"/>
+    </radialGradient>
+  </defs>
+  <svg x="20" y="20" width="200" height="200" viewBox="0 0 64 64">
+    <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#tile)" stroke="#B8C8FF" stroke-opacity=".3" stroke-width="1.5"/>
+    <path d="M21 19H43V35.5C43 43.2 38.3 47.5 30.5 47.5H21" stroke="url(#stroke)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="43" cy="19" r="5.25" fill="url(#node)"/>
+    <circle cx="43" cy="19" r="1.7" fill="#F4FFFD"/>
+  </svg>
+  <text x="260" y="151" fill="#172B45" font-family="Arial, Helvetica, sans-serif" font-size="90" font-weight="700" letter-spacing="-3">Jeereya</text>
+  <text x="260" y="200" fill="#5B6D82" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" letter-spacing="1">BUILD TO ENGAGE &amp; INNOVATE</text>
+</svg>

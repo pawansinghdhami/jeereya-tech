@@ -263,7 +263,10 @@ function App() {
           onClick={closeMenu}
         >
           <img className="brand-mark" src="/jeereya-mark.svg" alt="" />
-          <span>Jeereya</span>
+          <span className="brand-copy">
+            <span className="brand-name">Jeereya</span>
+            <span className="brand-tagline">Build to Engage &amp; Innovate</span>
+          </span>
         </a>
 
         <button
@@ -869,7 +872,10 @@ function App() {
       <footer className="footer">
         <a className="brand" href="#home">
           <img className="brand-mark" src="/jeereya-mark.svg" alt="" />
-          <span>Jeereya</span>
+          <span className="brand-copy">
+            <span className="brand-name">Jeereya</span>
+            <span className="brand-tagline">Build to Engage &amp; Innovate</span>
+          </span>
         </a>
         <p>Web &amp; mobile apps · APIs · Cloud delivery</p>
         <div className="social-links">
