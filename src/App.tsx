@@ -10,6 +10,7 @@ import {
   MessageCircle,
   Menu,
   Monitor,
+  Play,
   Phone,
   Smartphone,
   ServerCog,
@@ -152,6 +153,8 @@ const projects = [
   {
     name: "Secure Check (Vigilez)",
     type: "Cyber Security Platform",
+    description:
+      "A cybersecurity dashboard project, presented with its product walkthrough.",
     accent: "orange",
     image: "/images/SecureCheck.png",
     video: "/videos/SecureCheck.mp4",
@@ -159,6 +162,8 @@ const projects = [
   {
     name: "Jeereya Fashion Studio",
     type: "Fashion E-commerce Website",
+    description:
+      "An e-commerce storefront with fashion imagery and a product walkthrough.",
     accent: "violet",
     image: "/images/jeereya%20fashion%20studio.png",
     video: "/videos/jeereya%20fashion%20studio.mp4",
@@ -310,13 +315,15 @@ function App() {
           <div className="hero-content">
             <p className="eyebrow">Frontend Full-Stack Engineering Studio</p>
             <h1>
-              Web &amp; Mobile
+              We engineer
               <br />
-              <span>Built to Scale.</span>
+              <span>digital products</span>
+              <br />
+              built for growth.
             </h1>
             <p className="hero-copy">
-              We build modern web and mobile applications, backed by dependable
-              APIs, event-driven systems and cloud infrastructure.
+              We build reliable web, mobile and backend solutions that help
+              businesses turn ideas into scalable digital experiences.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#contact">
@@ -334,42 +341,31 @@ function App() {
             </div>
           </div>
 
-          <div
-            className="hero-visual"
-            aria-label="Technology architecture illustration"
-          >
-            <div className="code-window">
-              <div className="window-bar">
-                <span />
-                <span />
-                <span />
-                <b>architecture.ts</b>
+          <div className="hero-visual">
+            <article className="hero-showcase">
+              <div className="hero-showcase-header">
+                <span className="hero-showcase-indicator" />
+                <span>Featured project</span>
+                <span className="hero-showcase-category">
+                  Cyber Security
+                </span>
               </div>
-              <div className="architecture">
-                <div className="architecture-row">
-                  <div className="node node-client">Client</div>
-                  <div className="connector">
-                    <i />
-                  </div>
-                  <div className="node node-api">API</div>
-                  <div className="connector">
-                    <i />
-                  </div>
-                  <div className="node node-cloud">Cloud</div>
-                </div>
-                <div className="architecture-services">
-                  <div>
-                    <span>01</span> Services
-                  </div>
-                  <div>
-                    <span>02</span> Data
-                  </div>
-                  <div>
-                    <span>03</span> Security
-                  </div>
-                </div>
+              <div className="hero-showcase-image">
+                <img
+                  src="/images/SecureCheck.png"
+                  alt="Secure Check (Vigilez) dashboard"
+                />
               </div>
-            </div>
+              <div className="hero-showcase-meta">
+                <div>
+                  <p>Selected work</p>
+                  <h2>Secure Check (Vigilez)</h2>
+                </div>
+                <a href="#work" aria-label="Explore selected projects">
+                  <ArrowUpRight size={19} />
+                </a>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -430,7 +426,7 @@ function App() {
               <h2>Featured projects</h2>
             </div>
             <a className="text-link" href="#contact">
-              View all projects <ArrowRight size={16} />
+              Start a conversation <ArrowRight size={16} />
             </a>
           </div>
 
@@ -485,6 +481,9 @@ function App() {
                     <div>
                       <h3>{project.name}</h3>
                       <p>{project.type}</p>
+                      <p className="project-description">
+                        {project.description}
+                      </p>
                     </div>
                     {video ? (
                       <button
@@ -498,7 +497,7 @@ function App() {
                           })
                         }
                       >
-                        <ArrowUpRight size={20} />
+                        <Play size={16} fill="currentColor" />
                       </button>
                     ) : (
                       <a
@@ -610,7 +609,7 @@ function App() {
         <section className="contact" id="contact">
           <div className="contact-copy">
             <p className="section-kicker">06 / Contact</p>
-            <h2>Send us a message</h2>
+            <h2>Have an idea? Let&apos;s build it together.</h2>
             <p className="contact-intro">
               Tell us a little about your project. We&apos;ll review your
               enquiry and get back to you.
@@ -816,8 +815,13 @@ function App() {
               <div>
                 <h3>Address</h3>
                 <address>
-                  S-5/135 Ka 34, Saraswatipuram, Gomti Nagar Extension,
-                  Lucknow, Uttar Pradesh 226010, India
+                  S-5/135 Ka 34 Saraswatipuram,
+                  <br />
+                  Gomti Nagar Extension,
+                  <br />
+                  Lucknow (226010) Uttar Pradesh,
+                  <br />
+                  India
                 </address>
                 <a
                   className="map-link"
